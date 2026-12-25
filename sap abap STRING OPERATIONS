@@ -1,0 +1,131 @@
+*&---------------------------------------------------------------------*
+*& Report ZLAKS_STRING_OPERATIONS_58
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+REPORT zlaks_string_operations_58.
+
+*------------------------------------------------CONCATENATE TOPIC------------------------------------------------------------------------
+*DATA : lv1(10) TYPE c VALUE 'WELCOME',
+*       lv2(10) TYPE c VALUE 'TO',
+*       lv3(10) TYPE c VALUE 'CODING!',
+*       lv_out      TYPE string.
+*
+*CONCATENATE lv1 lv2 lv3 INTO lv_out SEPARATED BY ' '.
+*WRITE lv_out.
+
+*------------------------------------------------SPLIT TOPIC------------------------------------------------------------------------------
+*DATA : a(10) TYPE c,
+*       b(10) TYPE c,
+*       c(10) TYPE c.
+*
+*SPLIT lv_out AT ' ' INTO a b C.
+*WRITE / a.
+*WRITE / b.
+*WRITE / c.
+
+*------------------------------------------------CONDENSE & CONDENSE NO-GAP TOPIC---------------------------------------------------------
+*DATA lv_inp1      TYPE string  VALUE '            HELLO                      HUSEIJN'.
+*WRITE : / 'CONDENSE BEFORE THE REMOVING THE LEADING SAPCE AND TRAILING SPACE :',lv_inp1.
+*CONDENSE lv_inp1.
+*WRITE : / 'CONDENSE AFTER THE REMOVING THE LEADING SAPCE AND TRAILING SPACE :',lv_inp1.  "CONDENSE TOPIC.
+*CONDENSE lv_inp1 NO-GAPS.
+*WRITE : / 'CONDENSE NO-GAPS AFTER THE SAPCE BETWEEN THE WORDS :',lv_inp1.  "CONDENSE NO-GAP TOPIC.
+
+*------------------------------------------------STRING LENGTH TOPIC----------------------------------------------------------------------
+*DATA leng(3) TYPE n.
+*DATA lv_inp2 TYPE string  VALUE '            HELLO                      HUSEIJN'.
+*leng = strlen( lv_inp2 ).
+*WRITE : / 'CONDENSE BEFORE THE REMOVING THE LEADING SAPCE AND TRAILING SPACE :',lv_inp2.
+*WRITE : / 'STRING LENGTH AT BEFORE CONDENSE :',leng.
+*CONDENSE lv_inp2.
+*leng = strlen( lv_inp2 ).
+*WRITE : / 'CONDENSE AFTER THE REMOVING THE LEADING SAPCE AND TRAILING SPACE :',lv_inp2.
+*WRITE : / 'STRING LENGTH AT AFTER CONDENSE :',leng.
+*CONDENSE lv_inp2 NO-GAPS.
+*leng = strlen( lv_inp2 ).
+*WRITE : / 'CONDENSE NO-GAPS AFTER THE SAPCE BETWEEN THE WORDS :',lv_inp2.
+*WRITE : / 'STRING LENGTH AT AFTER CONDENSE NO-GAPS :',leng.
+
+*-----------------------------------------------FIND TOPIC---------------------------------------------------------------------------------
+*DATA : inp1(20) TYPE c VALUE 'HELLO WORLD!'.
+*FIND 'hello' IN inp1 IGNORING CASE.
+*IF sy-subrc = 0.
+*  write / 'successful'.
+*ELSE.
+*  WRITE / 'unsuccessful'.
+*ENDIF.
+
+*-----------------------------------------------TRANSLATE TOPIC----------------------------------------------------------------------------
+*DATA : inp1(20) TYPE c VALUE 'HELLO WORLD!'.
+*WRITE : / 'BEFORE TRANSLATE THE VALUE :' , inp1.
+*TRANSLATE inp1 TO LOWER CASE.
+*WRITE : / 'AFTER TRANSLATE THE VALUE :' , inp1.
+
+*----------------------------------------------SHIFT TOPIC----------------------------------------------------------------------------------
+*DATA : inp1(20) TYPE c VALUE 'HELLO WORLD',
+*       inp2(20) TYPE c VALUE 'HELLO WORLD',
+*       inp3(20) TYPE c VALUE 'HELLO WORLD',
+*
+*       len(2)   TYPE n.
+*
+*WRITE / inp1.
+*len = strlen( inp1 ).
+*WRITE : / 'LENGTH OF THE GIVEN INPUT: ', len.
+**SHIFT inp1 RIGHT DELETING TRAILING ' '.
+**WRITE / inp1.
+**LEN = STRLEN( INP1 ).
+**WRITE : / LEN.
+**SHIFT inp1 LEFT DELETING LEADING ' '.
+**WRITE / inp1.
+**LEN = STRLEN( INP1 ).
+**WRITE : / LEN.
+*
+*SHIFT inp1 BY 5 PLACES.
+*WRITE / inp1.
+*SHIFT inp2 BY 5 PLACES RIGHT.
+*WRITE / inp1.
+*SHIFT inp3 BY 5 PLACES CIRCULAR.
+*WRITE / inp1.
+
+*----------------------------------------------SUBSTRING TOPIC----------------------------------------------------------------------------
+*DATA : inp(14)    TYPE c VALUE '+91-8179813994',
+*DATA : inp(25)    TYPE c VALUE 'GOLLA VARALAKSHMAN NAIDU',
+*       code(10)   TYPE c,
+*       number1(10) TYPE c,
+*       number2(20) TYPE c.
+*
+*code = inp+0(3).
+*WRITE : / 'THE COUNTRY CODE IS :', code.
+*NUMBER1 = INP+3(5).
+*WRITE : / 'THE FIRST 5 NUMBERS OF THE MOBILE NUMBER IS :', NUMBER1.
+*NUMBER2 = INP+8.
+*WRITE : / 'THE NEXT 5 NUMBERS OF THE MOBILE NUMBER IS :', NUMBER2.
+
+PARAMETERS inp(25) TYPE c DEFAULT 'wasn'.
+DATA : x   TYPE string,
+       len TYPE string.
+DATA g TYPE i VALUE 1.
+DATA h TYPE i VALUE 1.
+
+len = strlen( inp ).
+WRITE : / 'ascending order'.
+
+WHILE len >= g.
+  x = inp+0(g).
+  WRITE : / x.
+  g = g + 1.
+ENDWHILE.
+
+WRITE  : / 'descending order'.
+
+WHILE h <= len.
+  x = inp+0(LEN).
+  WRITE : / x.
+  len = len - 1.
+ENDWHILE.
+
+*
+*PARAMETERS tyre TYPE string.
+*
+*write tyre.
