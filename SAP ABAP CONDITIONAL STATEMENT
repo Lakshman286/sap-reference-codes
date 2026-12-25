@@ -1,0 +1,279 @@
+*&---------------------------------------------------------------------*
+*& Report ZTEST_CONDITIONAL_ST_58
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+REPORT ztest_conditional_st_58.
+*DATA val1(2) TYPE n VALUE 01.
+*DATA val2(2) TYPE n VALUE 20.
+*DATA val3(2) TYPE n VALUE 00.
+*DATA val4(2) TYPE n VALUE 02.
+*
+*WHILE val3 <= val2.
+*  val3 = val3 + val4.
+*  IF val3 = 22.
+*    EXIT.
+*  ENDIF.
+*  WRITE : / sy-uname , sy-datum, sy-uzeit.
+*  WRITE : / '2 *', val1, '=', val3.
+*  val1 = val1 + 1.
+*ENDWHILE.
+
+
+
+*DATA : a(2) TYPE n VALUE '9',
+*       b(2) TYPE n VALUE '5'.
+*
+*IF a = b.
+*  WRITE : 'a and b are equal'.
+*ELSE.
+*  WRITE : 'a and b is not equal'.
+*ENDIF.
+
+
+
+*       c TYPE n,
+*       d TYPE n,
+*       e TYPE n,
+*       f TYPE n.
+*
+*c = a + b.
+*d = a - b.
+*e = a / b.
+*f = a * b.
+*
+*WRITE : 'value of a is :' , a , / 'value of b is :' , b.
+*WRITE : / 'add :' , c , / 'sub :' , d , / 'multi :' , e , / 'div :' , f.
+
+
+
+
+**MULTIPLE OF 2 UPTO 20 USING WHILE
+*WHILE val3 < val2.
+*  val3 = val3 + val4.
+*  IF val3 = 22.
+*    CONTINUE.
+*  ENDIF.
+**  WRITE : / sy-uname , sy-datum, sy-uzeit.
+*  WRITE : / '2 *', val1, '=', val3.
+*  val1 = val1 + 1.
+*
+*ENDWHILE.
+
+*DO 3 TIMES.
+*  WRITE : / '------'.
+*ENDDO.
+*
+*
+*IF val1 > val2.
+*  WRITE : 'VAL1' , val1 , 'IS GREATER'.
+*ELSEIF val1 = val2.
+*  WRITE : 'VAL1' , val1 , 'and val2', val2 , 'IS EQUAL'.
+*ELSE.
+*  WRITE : 'VAL2' , val2 , 'IS GREATER'.
+*ENDIF.
+
+*DO val1 TIMES.
+*  WRITE : / 'THE SUM OF TWO NUMBERS IN N CONDITION :', VAL3.
+*  VAL3 = VAL1 + VAL2 + VAL3.
+*ENDDO.
+
+*DO val2 TIMES.
+*  WRITE : / VAL1 ,'THE SUM OF TWO NUMBERS IN N CONDITION :', VAL3.
+*  VAL3 = VAL1 + VAL2 + VAL3.
+**  val1 = val1 + 1.
+*ENDDO.
+
+*WHILE val3 < val2.
+*  WRITE : / val3.
+*  val3 = val3 + val1.
+*ENDWHILE.
+
+*MULTIPLE OF 2 UPTO 20 USING WHILE
+
+*
+*DATA : ab(10) TYPE n VALUE '1'.
+*
+*
+*IF ab = 1.
+*  WRITE : 'sunday'.
+*ELSEIF ab = 2.
+*  WRITE : / 'monday'.
+*ELSEIF ab = 3.
+*  WRITE : / 'tuesday'.
+*ELSEIF ab = 4.
+*  WRITE : / 'wednesday'.
+*ELSEIF ab = 5.
+*  WRITE : / 'thursday'.
+*ELSEIF ab = 6.
+*  WRITE : / 'friday'.
+*ELSEIF ab = 7.
+*  WRITE : / 'saturday'.
+*ELSE.
+*  WRITE : / 'enter correct value'.
+*ENDIF.
+*--------------------------------------------------------------------------------------------
+*DATA : a(3) TYPE c VALUE '12',
+*       b(3) TYPE c VALUE '28'.
+**Ascending Order
+*IF a > b.
+*  WRITE : / 'Ascending Order :' , b , a.
+*ELSE.
+*  WRITE : / 'Ascending Order :' , a , b.
+*ENDIF.
+**Descending Order
+*IF a < b.
+*  WRITE : / 'Descending Order :' , b , a.
+*ELSE.
+*  WRITE : / 'Descending Order :' , a , b.
+*ENDIF.
+*-------------------------------------------------------------------------------------------
+
+*DATA : a(3) TYPE c VALUE '100',
+*       b(3) TYPE c VALUE '042',
+*       c(3) TYPE c VALUE '030'.
+
+***Descending Order
+*IF a < b AND b < c.
+*  WRITE : / c , b , a.
+*ELSEIF b < a AND a < c.
+*  WRITE : / c , a , b.
+*ELSEIF c < b AND  b < a.
+*  WRITE : / a , b , c.
+*ELSEIF c < a AND a < b.
+*  WRITE : / b , a , c.
+*ELSEIF b < c AND c < a.
+*  WRITE : / a , c , b.
+*ELSEIF a < c AND c < b.
+*  WRITE : / b , c , a.
+*ENDIF.
+
+*
+*DATA: a(3) TYPE c VALUE '100',
+*      b(3) TYPE c VALUE '030',
+*      c(3) TYPE c VALUE '030'.
+*
+*IF a <= b AND a <= c.
+*  IF b <= c.
+*    WRITE: / 'Descending Order : ', c, b, a.
+*  ELSE.
+*    WRITE: / 'Descending Order : ', b, c, a.
+*  ENDIF.
+*ELSEIF b <= a AND b <= c.
+*  IF a <= c.
+*    WRITE: / 'Descending Order : ', c, a, b.
+*  ELSE.
+*    WRITE: / 'Descending Order : ', a, c, b.
+*  ENDIF.
+*ELSE.
+*  IF a >= b.
+*    WRITE: / 'Descending Order : ', a, b, c.
+*  ELSE.
+*    WRITE: / 'Descending Order : ', b, a, c.
+*  ENDIF.
+*ENDIF.
+
+*DATA a(10) TYPE c VALUE '12'.
+*
+*CASE a.
+*  WHEN 1.
+*    WRITE : 'ENTERED MONTH IS jan'.
+*  WHEN 2.
+*    WRITE : 'ENTERED MONTH IS feb'.
+*  WHEN 3.
+*    WRITE : 'ENTERED MONTH IS mar'.
+*  WHEN 4.
+*    WRITE : 'ENTERED MONTH IS apr'.
+*  WHEN 5.
+*    WRITE : 'ENTERED MONTH IS may'.
+*  WHEN 6.
+*    WRITE : 'ENTERED MONTH IS jun'.
+*  WHEN 7.
+*    WRITE : 'ENTERED MONTH IS jul'.
+*  WHEN 8.
+*    WRITE : 'ENTERED MONTH IS aug'.
+*  WHEN 9.
+*    WRITE : 'ENTERED MONTH IS sep'.
+*  WHEN 10.
+*    WRITE : 'ENTERED MONTH IS oct'.
+*  WHEN 11.
+*    WRITE : 'ENTERED MONTH IS nov'.
+*  WHEN 12.
+*    WRITE : 'ENTERED MONTH IS dec'.
+*  WHEN OTHERS.
+*    write : 'ENTER THE CORRECT MONTH NUMBER!'.
+*ENDCASE.
+*
+SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-001.
+*PARAMETERS n1 TYPE string.
+PARAMETERS : VALUE1 TYPE p DECIMALS 3 DEFAULT '333.033',
+             VALUE2 TYPE p DECIMALS 3.
+DATA out TYPE string.
+*PARAMETERS : SO AS CHECKBOX,
+*             SA AS CHECKBOX.
+*             mul AS CHECKBOX,
+*             div AS CHECKBOX.
+
+PARAMETERS : add RADIOBUTTON GROUP b1,
+             sub RADIOBUTTON GROUP b1,
+             mul RADIOBUTTON GROUP b1,
+             div RADIOBUTTON GROUP b1.
+
+*PARAMETERS : add TYPE c RADIOBUTTON GROUP b1,
+*             sub TYPE c RADIOBUTTON GROUP b1,
+*             mul TYPE c RADIOBUTTON GROUP b1,
+*             div TYPE c RADIOBUTTON GROUP b1.
+
+
+
+DATA : str TYPE string VALUE 'GOLLA VARA LAKSHMAN',
+       n2  TYPE string VALUE 'LAKSHMAN',
+       n3  TYPE string VALUE 'NAIDU'.
+SELECTION-SCREEN END OF BLOCK b1.
+SELECTION-SCREEN BEGIN OF BLOCK b2 WITH FRAME TITLE TEXT-002.
+IF add = 'X'.
+  out = VALUE1 + VALUE2.
+  WRITE : / 'ADD IS :',out.
+ELSEIF sub = 'X'.
+  out = VALUE1 - VALUE2.
+  WRITE : / 'SUB IS :',out.
+ELSEIF mul = 'X'.
+  out = VALUE1 * VALUE2.
+  WRITE : / 'MUL IS :',out.
+ELSEIF div = 'X'.
+  out = VALUE1 / VALUE2.
+  WRITE : / 'DIV IS :',out.
+ELSE.
+  WRITE 'select ANY CHECK box'.
+ENDIF.
+SELECTION-SCREEN END OF BLOCK b2.
+
+*
+*IF sa = 'X'.
+*  WRITE : 'YOU HAVE SELECTED THE SA'.
+*ELSE.
+*  WRITE : / 'you have NOT selected the so'.
+*ENDIF.
+*IF so = 'X'.
+*  WRITE : / 'you have selected the so'.
+*ELSE.
+*  WRITE : / 'you have NOT selected the so'.
+*ENDIF.
+
+*IF n1 NA str.
+*  WRITE : ;'matched data NOT found in data base'.
+*ELSE.
+*  WRITE : / 'SEARCH NAME ' , n1 , 'FOUND IN DATABASE :', str.
+*ENDIF.
+
+
+*PARAMETERS inp TYPE string.
+*DATA : val TYPE string VALUE 'HELLO WORLD!',
+*       v   TYPE string.
+*v = inp.
+*FIND v IN val IGNORING CASE.
+*IF sy-subrc = 0.
+*  WRITE : / 'THE FOUND RESULT OF FIND IS : ' , inp.
+*ELSE.
+*  WRITE : / 'THE SERCH RESULT NOT FOUND REGARDING TO : ' , inp.
+*ENDIF.
