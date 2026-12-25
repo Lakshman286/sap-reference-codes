@@ -1,0 +1,103 @@
+*&---------------------------------------------------------------------*
+*& Report ZLAKSH_EXCEL_CODE_058
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+REPORT zexcel_data_to_table.
+
+TYPE-POOLS truxs.
+
+PARAMETERS ip TYPE rlgrap-filename.
+
+TYPES : BEGIN OF str,
+          field_id       TYPE zdefield_id_58,
+          survey_dt      TYPE c LENGTH 10,
+          result_dt      TYPE c LENGTH 10,
+          farmer_name    TYPE zdefarmer_name_58,
+          field_location TYPE zdefield_location_58,
+        END OF str.
+
+DATA : int_b    TYPE TABLE OF str,
+       lt_db    TYPE TABLE OF zfieldinfo_h_58,
+       ls       TYPE zfieldinfo_h_58,
+       ls_excel TYPE str,
+       tab_typ  TYPE truxs_t_text_data.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR ip.
+
+  CALL FUNCTION 'F4_FILENAME'
+    EXPORTING
+*     program_name  = syst-cprog
+*     dynpro_number = syst-dynnr
+      field_name = 'ip'
+    IMPORTING
+      file_name  = ip.
+
+
+
+START-OF-SELECTION.
+
+  CALL FUNCTION 'TEXT_CONVERT_XLS_TO_SAP'
+    EXPORTING
+*     I_FIELD_SEPERATOR    =
+      i_line_header        = 'X'
+      i_tab_raw_data       = tab_typ
+      i_filename           = ip
+    TABLES
+      i_tab_converted_data = int_b
+    EXCEPTIONS
+      conversion_failed    = 1
+      OTHERS               = 2.
+  IF sy-subrc <> 0.
+
+    MESSAGE 'No data found in Excel file' TYPE 'E'.
+  ENDIF.
+
+  LOOP AT int_b INTO ls_excel.
+    CLEAR ls.
+    ls-field_id       = ls_excel-field_id.
+    ls-farmer_name    = ls_excel-farmer_name.
+    ls-field_location = ls_excel-field_location.
+
+    " Convert Excel date string to SAP internal date (YYYYMMDD)
+    CALL FUNCTION 'CONVERT_DATE_TO_INTERNAL'
+      EXPORTING
+        date_external = ls_excel-survey_dt
+      IMPORTING
+        date_internal = ls-servey_dt
+      EXCEPTIONS
+        OTHERS        = 1.
+    IF sy-subrc <> 0.
+      ls-servey_dt = ls_excel-survey_dt.
+    ENDIF.
+
+    CALL FUNCTION 'CONVERT_DATE_TO_INTERNAL'
+      EXPORTING
+        date_external = ls_excel-result_dt
+      IMPORTING
+        date_internal = ls-result_dt
+      EXCEPTIONS
+        OTHERS        = 1.
+    IF sy-subrc <> 0.
+      ls-result_dt = ls_excel-result_dt.
+    ENDIF.
+
+    APPEND ls TO lt_db.
+
+    IF sy-subrc <> 0.
+    ENDIF.
+
+  ENDLOOP.
+
+
+  MODIFY zfieldinfo_h_58 FROM TABLE lt_db.
+
+  IF sy-subrc = 0.
+    COMMIT WORK AND WAIT.
+    MESSAGE 'Excel data uploaded successfully into database table' TYPE 'S'.
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE 'Error while inserting data into database table' TYPE 'E'.
+  ENDIF.
+
+  MESSAGE 'Excel data uploaded successfully into database table' TYPE 'S'.
